@@ -3,37 +3,22 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# Load dataset
 df = pd.read_csv("dataset/suicide_rates.csv")
 
-# Display first rows
 print(df.head())
 
-# Dataset info
 print("\nDataset Info:")
 print(df.info())
 
-# Missing values
 print("\nMissing Values:")
 print(df.isnull().sum())
 
-# Basic statistics
 print("\nStatistics:")
 print(df.describe())
 
-# -------------------------------
-# DATA CLEANING
-# -------------------------------
-
-# Remove missing values
 df = df.dropna()
 
-# Rename columns if needed
 df.columns = df.columns.str.strip()
-
-# -------------------------------
-# TOP 10 COUNTRIES BY SUICIDES
-# -------------------------------
 
 country_suicides = df.groupby('country')['suicides_no'].sum().sort_values(ascending=False).head(10)
 
@@ -51,10 +36,6 @@ plt.ylabel("Country")
 plt.tight_layout()
 plt.show()
 
-# -------------------------------
-# YEARLY SUICIDE TREND
-# -------------------------------
-
 yearly = df.groupby('year')['suicides_no'].sum()
 
 plt.figure(figsize=(12,6))
@@ -67,10 +48,6 @@ plt.ylabel("Total Suicides")
 
 plt.grid(True)
 plt.show()
-
-# -------------------------------
-# GENDER ANALYSIS
-# -------------------------------
 
 gender_data = df.groupby('sex')['suicides_no'].sum()
 
@@ -85,10 +62,6 @@ plt.pie(
 plt.title("Suicides by Gender")
 
 plt.show()
-
-# -------------------------------
-# AGE GROUP ANALYSIS
-# -------------------------------
 
 age_data = df.groupby('age')['suicides_no'].sum()
 
@@ -108,10 +81,6 @@ plt.xticks(rotation=45)
 plt.tight_layout()
 plt.show()
 
-# -------------------------------
-# GDP VS SUICIDES
-# -------------------------------
-
 plt.figure(figsize=(10,6))
 
 sns.scatterplot(
@@ -124,10 +93,6 @@ plt.xlabel("GDP Per Capita")
 plt.ylabel("Suicides per 100k Population")
 
 plt.show()
-
-# -------------------------------
-# HEATMAP CORRELATION
-# -------------------------------
 
 numeric_df = df.select_dtypes(include=np.number)
 
@@ -142,10 +107,6 @@ sns.heatmap(
 plt.title("Correlation Heatmap")
 
 plt.show()
-
-# -------------------------------
-# INSIGHTS
-# -------------------------------
 
 print("\nKey Insights:")
 
